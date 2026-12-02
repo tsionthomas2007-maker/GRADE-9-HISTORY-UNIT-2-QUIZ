@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 History — Unit 2 Interactive Assessment</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp English + Amharic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'system-ui', 'sans-serif'],
+            ethiopic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-bar {
+      animation: soundWave 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes soundWave {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50 text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md font-extrabold text-lg">
+          H9
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+            Grade 9 History — Unit 2 Quiz
+          </h1>
+          <p class="text-xs text-slate-500">Ancient World Civilizations up to c. 500 AD</p>
+        </div>
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Narrator Status Pill -->
+        <button
+          id="headerNarratorToggle"
+          type="button"
+          onclick="toggleAutoNarrate()"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100"
+          title="Toggle British Female Narrator Auto-Read"
+        >
+          <span id="narratorWave" class="hidden items-end gap-0.5 h-3.5">
+            <span class="w-0.5 h-full bg-indigo-600 rounded-full pulse-bar" style="animation-delay: 0s;"></span>
+            <span class="w-0.5 h-full bg-indigo-600 rounded-full pulse-bar" style="animation-delay: 0.2s;"></span>
+            <span class="w-0.5 h-full bg-indigo-600 rounded-full pulse-bar" style="animation-delay: 0.4s;"></span>
+          </span>
+          <svg id="narratorIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span id="headerNarratorLabel">UK Narrator: ON</span>
+        </button>
+
+        <!-- Bonus Matching Practice Button -->
+        <button
+          type="button"
+          onclick="openMatchingModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+          <span>Matching Practice</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button
+          type="button"
+          onclick="openTeacherDashboard()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION CONTAINER
+       ===================================================================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- 1. WELCOME & STUDENT IDENTIFICATION VIEW -->
+    <section id="welcomeView" class="fade-in">
+      <div class="bg-white rounded-3xl shadow-xl shadow-indigo-100/60 border border-slate-200/80 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-700 px-6 sm:px-10 py-8 sm:py-10 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-4">
+              Interactive Auto-Graded Assessment
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+              Unit 2: Ancient World Civilizations up to c. 500 AD
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Test your mastery of Ancient Africa, Asia, Latin America, Europe, and the Rise of Christianity across all 40 comprehensive multiple-choice questions—complete with instant irreversible feedback, British female voice narration, and English &amp; Amharic explanations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 px-6 sm:px-10 py-5 bg-slate-50/80 border-b border-slate-200/80">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/70 text-center">
+            <div class="text-lg font-extrabold text-indigo-600">40</div>
+            <div class="text-xs font-medium text-slate-600">MCQ Items</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/70 text-center">
+            <div class="text-lg font-extrabold text-emerald-600">EN + አማ</div>
+            <div class="text-xs font-medium text-slate-600">Bilingual Guide</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/70 text-center">
+            <div class="text-lg font-extrabold text-violet-600">UK Voice</div>
+            <div class="text-xs font-medium text-slate-600">Female Narrator</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/70 text-center">
+            <div class="text-lg font-extrabold text-rose-600">Locked</div>
+            <div class="text-xs font-medium text-slate-600">Irreversible Choice</div>
+          </div>
+        </div>
+
+        <!-- Student Identification Form -->
+        <form id="startForm" onsubmit="handleStartQuiz(event)" class="p-6 sm:p-10 space-y-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Student Identification</h3>
+            <p class="text-sm text-slate-500">Please enter your Full Name and Student ID Number before starting the assessment.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Full Name <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                required
+                placeholder="e.g., Abebe Kebede"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                ID Number <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentId"
+                required
+                placeholder="e.g., G9-2026-0142"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Voice Status & Test Box -->
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-indigo-950">Dedicated British Female Narrator</p>
+                <p id="voiceInfoText" class="text-xs text-indigo-700 mt-0.5">
+                  Detecting British English (en-GB) female voice...
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="testBritishVoice()"
+              class="px-4 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition-all shrink-0 shadow-sm"
+            >
+              Test Voice
+            </button>
+          </div>
+
+          <!-- Rules Notice -->
+          <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-4 text-xs sm:text-sm text-amber-900 space-y-1">
+            <p class="font-bold">Important Assessment Rules:</p>
+            <ul class="list-disc pl-5 space-y-0.5 text-amber-800">
+              <li>Once you click an answer option, your choice is <strong>irreversible</strong> and immediately graded.</li>
+              <li>You may use <strong>Jump Next / Skip</strong> and <strong>Back</strong> to navigate and answer skipped items before submitting.</li>
+              <li>Detailed explanations in both <strong>English and Amharic</strong> appear right after each selection.</li>
+            </ul>
+          </div>
+
+          <!-- Start Button -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition-all active:scale-[0.99]"
+            >
+              <span>Start Assessment</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE QUIZ VIEW -->
+    <section id="quizView" class="hidden space-y-5 fade-in">
+
+      <!-- Student & Live Score Ribbon -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm" id="studentAvatar">
+            ST
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900" id="displayStudentName">Student Name</p>
+            <p class="text-xs text-slate-500">ID: <span id="displayStudentId" class="font-semibold text-slate-700">---</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+            Correct: <span id="liveCorrect">0</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+            Wrong: <span id="liveWrong">0</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+            Answered: <span id="liveAnswered">0</span> / 40
+          </span>
+          <button
+            type="button"
+            onclick="toggleNavigator()"
+            class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition-all"
+          >
+            Question Map
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Question Navigator Grid -->
+      <div id="questionNavigator" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 fade-in">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-xs font-bold text-slate-700 uppercase tracking-wide">Jump to Question (1–40)</p>
+          <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Skipped</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>Unseen</span>
+          </div>
+        </div>
+        <div id="navigatorGrid" class="grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-indigo-600 to-violet-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 overflow-hidden">
+        <!-- Card Header: Question Number, Topic Badge, Narrator Controls -->
+        <div class="px-5 sm:px-8 py-4 bg-slate-50/90 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="questionNumberBadge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+              Question 1 of 40
+            </span>
+            <span id="questionTopicBadge" class="px-3 py-1 rounded-xl bg-violet-100 text-violet-800 text-xs font-semibold">
+              Ancient Egypt
+            </span>
+          </div>
+
+          <!-- Dedicated Narrator Audio Controls -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="narrateCurrentQuestion()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-sm transition-all"
+              title="Read Question Aloud (British Female Voice)"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Read Question</span>
+            </button>
+            <button
+              type="button"
+              onclick="stopNarration()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-all"
+              title="Stop Narrator"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+              <span class="hidden sm:inline">Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Stem & Options -->
+        <div class="p-5 sm:p-8 space-y-6">
+          <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Loading question...
+          </h3>
+
+          <!-- Irreversible Status Pill -->
+          <div id="lockedBanner" class="hidden items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-xl"></div>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+          <!-- Instant Bilingual Explanation Box -->
+          <div id="explanationBox" class="hidden rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-indigo-50/70 to-white p-5 space-y-4 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <h4 class="text-sm font-extrabold text-indigo-950">Detailed Explanation / ዝርዝር ማብራሪያ</h4>
+              </div>
+              <button
+                type="button"
+                onclick="narrateCurrentExplanation()"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-semibold transition-all"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <span>Listen (EN)</span>
+              </button>
+            </div>
+
+            <!-- English Explanation -->
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200/80">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">English Explanation</span>
+              <p id="explanationEn" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Amharic Explanation -->
+            <div class="bg-white rounded-xl p-3.5 border border-emerald-200/80">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">የአማርኛ ማብራሪያ (Amharic)</span>
+              <p id="explanationAm" class="text-sm text-slate-800 leading-relaxed font-ethiopic"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Navigation: Back, Jump Next / Skip, Submit -->
+        <div class="px-5 sm:px-8 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="backBtn"
+            type="button"
+            onclick="prevQuestion()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button
+              id="skipNextBtn"
+              type="button"
+              onclick="nextOrSkipQuestion()"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all"
+            >
+              <span id="skipNextLabel">Jump Next / Skip</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button
+              id="submitQuizBtn"
+              type="button"
+              onclick="requestSubmitQuiz()"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-200 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Submit Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS & EMAIL SUBMISSION VIEW -->
+    <section id="resultsView" class="hidden space-y-6 fade-in">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Results Hero -->
+        <div class="bg-gradient-to-r from-indigo-700 via-violet-700 to-emerald-700 px-6 sm:px-10 py-8 text-white text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-3">
+            Assessment Completed &amp; Auto-Graded
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-1" id="resultGreeting">Well Done!</h2>
+          <p class="text-indigo-100 text-sm" id="resultStudentMeta">Student Name • ID Number</p>
+
+          <!-- Big Score Circle -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="w-32 h-32 rounded-full bg-white text-slate-900 flex flex-col items-center justify-center shadow-xl border-4 border-white/40">
+              <span id="finalPercent" class="text-3xl font-extrabold text-indigo-700">0%</span>
+              <span id="finalScoreText" class="text-xs font-bold text-slate-500">0 / 40</span>
+            </div>
+            <div class="text-left space-y-1.5 bg-white/10 backdrop-blur-sm rounded-2xl p-4 min-w-[220px]">
+              <div class="flex justify-between text-sm"><span class="text-indigo-100">Grade:</span> <strong id="finalGrade" class="text-white">A</strong></div>
+              <div class="flex justify-between text-sm"><span class="text-emerald-200">Correct:</span> <strong id="resCorrect">0</strong></div>
+              <div class="flex justify-between text-sm"><span class="text-rose-200">Incorrect:</span> <strong id="resWrong">0</strong></div>
+              <div class="flex justify-between text-sm"><span class="text-amber-200">Unanswered:</span> <strong id="resSkipped">0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Submission & Action Panel -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-950">Send Your Official Score to Teacher</h3>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">
+                Recipient Email: <strong class="underline">mesayferedegn2@gmail.com</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <button
+                type="button"
+                onclick="sendScoreByEmail()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Email Score</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyScoreReport()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-bold text-sm transition-all"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span>Copy Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Topic Breakdown -->
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">Performance by Unit 2 Sub-Topic</h3>
+            <div id="topicBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onclick="openTeacherDashboard()"
+                class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all"
+              >
+                View Teacher Dashboard
+              </button>
+              <button
+                type="button"
+                onclick="openMatchingModal()"
+                class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all"
+              >
+                Try Matching Challenge
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="resetToWelcome()"
+              class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all"
+            >
+              New Student / Retake
+            </button>
+          </div>
+
+          <!-- Full Review Accordion -->
+          <div class="pt-4">
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">Complete Question-by-Question Review (EN &amp; አማርኛ)</h3>
+            <div id="fullReviewList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CUSTOM CONFIRMATION MODAL (Replaces confirm())
+       ===================================================================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 fade-in">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Submit Assessment?</h3>
+          <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100"
+        >
+          Return to Quiz
+        </button>
+        <button
+          type="button"
+          onclick="finalizeQuizSubmission()"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm"
+        >
+          Confirm &amp; Grade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE MATCHING CHALLENGE MODAL (Clickable Option Buttons)
+       ===================================================================== -->
+  <div id="matchingModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col fade-in">
+      <div class="px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Unit 2 Interactive Matching Challenge</h3>
+          <p class="text-xs text-amber-50">Click the correct civilization button for each historical achievement (irreversible).</p>
+        </div>
+        <button type="button" onclick="closeMatchingModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="matchingBody" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-700">Matching Score: <span id="matchingScoreBadge" class="text-indigo-600">0 / 5</span></span>
+        <div class="flex gap-2">
+          <button type="button" onclick="resetMatchingChallenge()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100">Reset</button>
+          <button type="button" onclick="closeMatchingModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TEACHER RESULTS DASHBOARD MODAL
+       ===================================================================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col fade-in">
+      <!-- Dashboard Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold">Teacher Results &amp; Analytics Dashboard</h3>
+          <p class="text-xs text-slate-300">All recorded student submissions saved locally • Export to CSV or Email</p>
+        </div>
+        <button type="button" onclick="closeTeacherDashboard()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dashboard Summary Cards -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5 text-center">
+            <div id="tdTotalStudents" class="text-xl font-extrabold text-indigo-700">0</div>
+            <div class="text-xs font-semibold text-indigo-900">Submissions</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 text-center">
+            <div id="tdAvgScore" class="text-xl font-extrabold text-emerald-700">0%</div>
+            <div class="text-xs font-semibold text-emerald-900">Class Average</div>
+          </div>
+          <div class="rounded-2xl bg-violet-50 border border-violet-100 p-3.5 text-center">
+            <div id="tdHighest" class="text-xl font-extrabold text-violet-700">0%</div>
+            <div class="text-xs font-semibold text-violet-900">Highest Score</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5 text-center">
+            <div id="tdPassRate" class="text-xl font-extrabold text-amber-700">0%</div>
+            <div class="text-xs font-semibold text-amber-900">Pass Rate (&ge;50%)</div>
+          </div>
+        </div>
+
+        <!-- Search & Export Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input
+            type="text"
+            id="teacherSearch"
+            oninput="renderTeacherTable()"
+            placeholder="Filter by student name or ID..."
+            class="flex-1 min-w-[200px] px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="exportResultsCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
+            >
+              Export CSV
+            </button>
+            <button
+              type="button"
+              onclick="clearTeacherRecords()"
+              class="px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold transition-all"
+            >
+              Clear Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-bold">#</th>
+                <th class="py-3 px-4 font-bold">Student Name</th>
+                <th class="py-3 px-4 font-bold">ID Number</th>
+                <th class="py-3 px-4 font-bold">Score</th>
+                <th class="py-3 px-4 font-bold">Percent</th>
+                <th class="py-3 px-4 font-bold">Grade</th>
+                <th class="py-3 px-4 font-bold">Date / Time</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Replaces alert())
+       ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    /* =========================================================================
+       1. COMPLETE 40-QUESTION DATASET (Grade 9 History — Unit 2)
+       Exact items & answer key from Grade_9_History_Unit_2_40_MCQs.docx
+       + Detailed English & Amharic explanations for every single item
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topic: "Ancient Egypt",
+        q: "Who is traditionally credited with unifying Upper and Lower Egypt around 3200 BC?",
+        options: { A: "Menes", B: "Ezana", C: "Cyrus", D: "Nero" },
+        ans: "A",
+        expEn: "According to historical tradition, King Menes united Upper Egypt (the south) and Lower Egypt (the north) around 3200 BC, establishing the first unified Egyptian state along the Nile Valley.",
+        expAm: "በታሪካዊ ትውፊት መሠረት ንጉሥ ሜኔስ (Menes) በ3200 ዓ.ዓ አካባቢ የላይኛውንና የታችኛውን ግብፅ አንድ በማድረግ የመጀመሪያውን የተዋሃደ የግብፅ መንግሥት በናይል ሸለቆ መሥርቷል።"
+      },
+      {
+        id: 2,
+        topic: "Ancient Egypt",
+        q: "What was the primary role of the Viziers in the administration of Ancient Egypt?",
+        options: {
+          A: "Constructing pyramids and royal temples",
+          B: "Leading religious ceremonies as incarnated gods",
+          C: "Acting as mayors, tax collectors, and judges",
+          D: "Commanding foreign trade expeditions across the Nile"
+        },
+        ans: "C",
+        expEn: "The Egyptian pharaoh ruled through high-ranking administrative officials known as Viziers, who directly assisted in governance by serving as mayors, tax collectors, and judges.",
+        expAm: "የግብፅ ፈርዖኖች አገሪቱን የሚያስተዳድሩት ቪዚየር (Viziers) በተባሉ ከፍተኛ ባለሥልጣናት አማካኝነት ሲሆን፣ እነዚህም እንደ ከንቲባ፣ ግብር ሰብሳቢ እና ዳኛ ሆነው ያገለግሉ ነበር።"
+      },
+      {
+        id: 3,
+        topic: "Ancient Egypt",
+        q: "Which ancient Egyptian practice directly contributed to their advancement in medicine?",
+        options: { A: "Irrigation", B: "Mummification", C: "Polytheism", D: "Pyramid building" },
+        ans: "B",
+        expEn: "Ancient Egyptians believed in life after death and practiced mummification to preserve dead bodies. Mastering this skilled art gave them deep knowledge of human anatomy and advanced their medical science.",
+        expAm: "የጥንት ግብፃውያን ከሞት በኋላ ሕይወት እንዳለ ያምኑ ስለነበር አስከሬንን ሳይበሰብስ የማቆየት (Mummification) ጥበብን አዳብረዋል። ይህም የሰውነት አካላትን በሚገባ እንዲያውቁና በሕክምና ሳይንስ እንዲራቀቁ አድርጓቸዋል።"
+      },
+      {
+        id: 4,
+        topic: "Ancient Egypt",
+        q: "In the ancient Egyptian social hierarchy, which group stood immediately below the Pharaoh?",
+        options: {
+          A: "Soldiers and scribes",
+          B: "Merchants and craftsmen",
+          C: "Farmers and slaves",
+          D: "Government officials, nobles, and priests"
+        },
+        ans: "D",
+        expEn: "Ancient Egyptian society was strictly hierarchical. Directly beneath the Pharaoh at the top sat the privileged class of government officials, nobles, and priests, followed by soldiers, scribes, merchants, craftsmen, and finally farmers and slaves.",
+        expAm: "የጥንት ግብፅ ማኅበረሰብ በመደብ የተከፋፈለ ነበር። ከፈርዖኑ ቀጥሎ ወዲያውኑ በሁለተኛ ደረጃ የሚገኙት የመንግሥት ባለሥልጣናት፣ መኳንንት እና ካህናት ነበሩ።"
+      },
+      {
+        id: 5,
+        topic: "Ancient Egypt",
+        q: "What was the paper-like writing material introduced by the ancient Egyptians?",
+        options: { A: "Parchment", B: "Clay tablet", C: "Papyrus", D: "Limestone" },
+        ans: "C",
+        expEn: "After developing hieroglyphics around 3000 BC, the ancient Egyptians invented papyrus—a lightweight, paper-like writing material made from reeds growing along the Nile River.",
+        expAm: "የጥንት ግብፃውያን በ3000 ዓ.ዓ አካባቢ ሃይሮግሊፊክስ የተባለውን የጽሑፍ ሥርዓት ካዳበሩ በኋላ፣ በናይል ዳርቻ ከሚበቅል ቄጤማ ፓፒረስ (Papyrus) የተባለ ወረቀት መሰል መጻፊያ ፈጠሩ።"
+      },
+      {
+        id: 6,
+        topic: "Nubia (Kush)",
+        q: "In which present-day country was the ancient Kingdom of Kush (Nubia) located?",
+        options: { A: "Northeastern Sudan", B: "Southern Egypt", C: "Northern Eritrea", D: "Western Libya" },
+        ans: "A",
+        expEn: "The ancient Kingdom of Kush (Nubia) flourished along the Nile River in what is today northeastern Sudan, existing from as early as 2000 BC until around 350 AD.",
+        expAm: "የጥንቱ የኩሽ (ኑቢያ) መንግሥት በናይል ወንዝ ዳርቻ ዛሬ ሰሜን ምሥራቅ ሱዳን በምትገኝበት አካባቢ ከ2000 ዓ.ዓ እስከ 350 ዓ.ም አካባቢ የነበረ ታላቅ ሥልጣኔ ነው።"
+      },
+      {
+        id: 7,
+        topic: "Nubia (Kush)",
+        q: "Which Nubian city was famous as a major center of iron and other metal industries?",
+        options: { A: "Memphis", B: "Meroe", C: "Luxor", D: "Ur" },
+        ans: "B",
+        expEn: "Meroe was the renowned capital and industrial hub of Nubia, celebrated for its advanced metal technology and flourishing production of iron, gold, copper, and silver.",
+        expAm: "ሜሮዌ (Meroe) የኑቢያ ታዋቂ የብረታ ብረት ኢንዱስትሪ ማዕከል ስትሆን፣ በብረት፣ በወርቅ፣ በመዳብ እና በብር ምርቶች እጅግ የዳበረ ቴክኖሎጂ ነበራት።"
+      },
+      {
+        id: 8,
+        topic: "Nubia (Kush)",
+        q: "Which Aksumite king invaded and destroyed Meroe around 350 AD?",
+        options: { A: "Kaleb", B: "Menes", C: "Armah", D: "Ezana" },
+        ans: "D",
+        expEn: "Around 350 AD, King Ezana of the Aksumite Kingdom led a military expedition into Nubia, invading and destroying Meroe, which marked the end of the Kingdom of Kush.",
+        expAm: "በ350 ዓ.ም አካባቢ የአክሱም ንጉሥ ኢዛና በሜሮዌ ላይ ወታደራዊ ዘመቻ በማካሄድ ከተማዋን በማውደም የኩሽ መንግሥት እንዲያከትም አደረገ።"
+      },
+      {
+        id: 9,
+        topic: "Mesopotamia",
+        q: "Between which two rivers did the earliest Sumerian civilization of Mesopotamia develop?",
+        options: {
+          A: "Nile and Blue Nile",
+          B: "Tigris and Euphrates",
+          C: "Indus and Ganges",
+          D: "Yellow and Yangtze"
+        },
+        ans: "B",
+        expEn: "Mesopotamia—meaning 'land between the rivers'—was home to the Sumerian civilization, which emerged in the fertile valley between the Tigris and Euphrates rivers in modern-day Iraq, eastern Syria, and southern Turkey.",
+        expAm: "የመስጴጦሚያ (የሱመሪያውያን) ሥልጣኔ በጢግሮስ እና በኤፍራጥስ ወንዞች መካከል በሚገኘው ለም ሸለቆ ውስጥ የተመሠረተ የዓለማችን ቀደምት የወንዝ ዳርቻ ሥልጣኔ ነው።"
+      },
+      {
+        id: 10,
+        topic: "Mesopotamia",
+        q: "What were the large stepped-tower temples built of sun-dried mud bricks in Sumer called?",
+        options: { A: "Ziggurats", B: "Pyramids", C: "Parthenons", D: "Amphitheatres" },
+        ans: "A",
+        expEn: "Because stone was scarce in southern Mesopotamia, the Sumerians used sun-dried mud bricks to construct massive stepped-tower temples called Ziggurats at the center of their city-states.",
+        expAm: "ሱመሪያውያን በፀሐይ ከደረቀ ጭቃ ጡብ የሠሯቸውን ትላልቅ ደረጃ ያላቸው ማማ መሰል ቤተ መቅደሶች ዚጉራት (Ziggurats) በመባል ይታወቃሉ።"
+      },
+      {
+        id: 11,
+        topic: "Mesopotamia",
+        q: "Which of the following best describes the ancient Sumerian writing system known as cuneiform?",
+        options: {
+          A: "A simple phonetic alphabet of 26 letters",
+          B: "A pictographic script written on papyrus",
+          C: "A highly complex system of ideographs",
+          D: "A logographic script carved on bronze vessels"
+        },
+        ans: "C",
+        expEn: "Developed around 3200 BC, Sumerian cuneiform was not an alphabet system; rather, it was a highly complex system of wedge-shaped ideographs impressed onto clay tablets.",
+        expAm: "በ3200 ዓ.ዓ አካባቢ በሱመሪያውያን የተፈጠረው ኩኒፎርም (Cuneiform) የፊደል ሥርዓት ሳይሆን፣ ሃሳቦችን በምልክት የሚገልጽ ውስብስብ የአይዲዮግራፍ (ideographs) የጽሑፍ ሥርዓት ነበር።"
+      },
+      {
+        id: 12,
+        topic: "Ancient Persia",
+        q: "Who founded the first Persian Empire around 550 BC?",
+        options: { A: "Zoroaster", B: "Darius", C: "Alexander", D: "Cyrus the Great" },
+        ans: "D",
+        expEn: "Cyrus the Great founded the first Persian Empire around 550 BC. It grew into one of the largest empires in ancient history, stretching from the Balkan Peninsula to the Indus Valley and North Africa.",
+        expAm: "ታላቁ ቂሮስ (Cyrus the Great) በ550 ዓ.ዓ አካባቢ የመጀመሪያውን የፋርስ (Persia) ግዛት የመሠረተ ሲሆን፣ በጥንቱ ዓለም ከነበሩት ትላልቅ ግዛቶች አንዱ ነበር።"
+      },
+      {
+        id: 13,
+        topic: "Ancient Persia",
+        q: "Which major communication innovation was first developed by the ancient Persians?",
+        options: {
+          A: "The world's first postal service",
+          B: "The first printed newspaper",
+          C: "The first maritime compass",
+          D: "The first phonetic alphabet"
+        },
+        ans: "A",
+        expEn: "To govern and connect their vast empire efficiently, the ancient Persians built an extensive network of roads and developed the world's first organized postal service.",
+        expAm: "የጥንት ፋርሳውያን ሰፊ ግዛታቸውን በቀላሉ ለማስተዳደር ብዙ አዳዲስ መንገዶችን በመገንባት የዓለማችንን የመጀመሪያ የፖስታ አገልግሎት (postal service) ፈጥረዋል።"
+      },
+      {
+        id: 14,
+        topic: "Ancient Persia",
+        q: "What was the name of the ancient Persian religion founded by the prophet Zoroaster?",
+        options: { A: "Hinduism", B: "Buddhism", C: "Zoroastrianism", D: "Confucianism" },
+        ans: "C",
+        expEn: "The ancient Persians practiced Zoroastrianism, an influential religion founded by the prophet Zoroaster that made significant contributions to ancient religious and moral thought.",
+        expAm: "በነቢዩ ዞሮአስተር የተመሠረተው የጥንት ፋርሳውያን ሃይማኖት ዞሮአስትሪያኒዝም (Zoroastrianism) በመባል ይታወቃል።"
+      },
+      {
+        id: 15,
+        topic: "Ancient India",
+        q: "Around what time did the first Indian civilization begin in the Indus Valley?",
+        options: { A: "3500 BC", B: "2500 BC", C: "1500 BC", D: "550 BC" },
+        ans: "B",
+        expEn: "The first Indian civilization began in the Indus Valley (present-day Pakistan and western India) around 2500 BC and reached its peak around 1500 BC.",
+        expAm: "የመጀመሪያው የሕንድ ሥልጣኔ በኢንዱስ ወንዝ ሸለቆ (ዛሬ ፓኪስታንና ምዕራብ ሕንድ) በ2500 ዓ.ዓ አካባቢ ተጀምሮ በ1500 ዓ.ዓ አካባቢ ከፍተኛ ደረጃ ላይ ደርሷል።"
+      },
+      {
+        id: 16,
+        topic: "Ancient India",
+        q: "In the ancient Indian social hierarchy, which class consisted of rulers, administrators, and warriors?",
+        options: { A: "Brahmins", B: "Vaishyas", C: "Shudras", D: "Kshatriyas" },
+        ans: "D",
+        expEn: "In ancient India's four-tier social hierarchy, Brahmins were priests and academics, Kshatriyas were rulers, administrators, and warriors, Vaishyas were artisans, farmers, and merchants, and Shudras were manual laborers.",
+        expAm: "በጥንት ሕንድ የማኅበራዊ መደብ ክፍፍል ውስጥ ክሻትሪያስ (Kshatriyas) ገዥዎችን፣ አስተዳዳሪዎችን እና ተዋጊዎችን ያቀፈ መደብ ነበር።"
+      },
+      {
+        id: 17,
+        topic: "Ancient India",
+        q: "Which religion emerged from Hinduism as a reform movement and later spread to Southeast Asia, China, and Japan?",
+        options: { A: "Buddhism", B: "Zoroastrianism", C: "Confucianism", D: "Judaism" },
+        ans: "A",
+        expEn: "Buddhism originated in India as a reform movement out of Hinduism and eventually spread widely beyond India into Southeast Asia, China, and Japan.",
+        expAm: "ቡዲዝም (Buddhism) ከሂንዱይዝም ውስጥ እንደ ተሐድሶ እንቅስቃሴ የወጣ ሃይማኖት ሲሆን፣ ከሕንድ ውጭ ወደ ደቡብ ምሥራቅ እስያ፣ ቻይና እና ጃፓን ተስፋፍቷል።"
+      },
+      {
+        id: 18,
+        topic: "Ancient China",
+        q: "Which dynasty was the first recorded dynasty in ancient Chinese history (c. 1700–1122 BC)?",
+        options: { A: "Chon dynasty", B: "Qin dynasty", C: "Shang dynasty", D: "Qing dynasty" },
+        ans: "C",
+        expEn: "The Shang dynasty (c. 1700–1122 BC) was the first dynasty in China. Its major achievements included bronze vessels, war chariots, and an early Chinese writing system.",
+        expAm: "የሻንግ ሥርወ መንግሥት (Shang dynasty) ከ1700 እስከ 1122 ዓ.ዓ የቆየ የቻይና የመጀመሪያው ሥርወ መንግሥት ሲሆን፣ የነሐስ ዕቃዎችን፣ የጦር ሰረገላዎችን እና የጽሑፍ ሥርዓትን አበርክቷል።"
+      },
+      {
+        id: 19,
+        topic: "Ancient China",
+        q: "What was the primary purpose of constructing the Great Wall of China?",
+        options: {
+          A: "To control annual flooding of the Yellow River",
+          B: "To keep out invaders from Central Asia",
+          C: "To mark the boundary between Shang and Chon territories",
+          D: "To serve as a trade highway to the Indus Valley"
+        },
+        ans: "B",
+        expEn: "The ancient Chinese constructed the massive Great Wall of China primarily as a defensive fortification to keep out nomadic invaders coming from Central Asia.",
+        expAm: "የጥንት ቻይናውያን ታላቁን የቻይና ግንብ (Great Wall of China) የገነቡት ዋነኛ ዓላማ ከመካከለኛው እስያ የሚመጡ ወራሪዎችን ለመከላከል ነበር።"
+      },
+      {
+        id: 20,
+        topic: "Ancient China",
+        q: "What type of writing system did the ancient Chinese develop using pictorial symbols to represent words?",
+        options: { A: "Cuneiform", B: "Hieroglyphics", C: "Pictographic", D: "Logographic" },
+        ans: "D",
+        expEn: "The ancient Chinese developed a logographic writing system, in which pictorial symbols (characters) were used directly to represent words of the Chinese language.",
+        expAm: "የጥንት ቻይናውያን የቻይንኛ ቃላትን በሥዕላዊ ምልክቶች የሚወክል ሎጎግራፊክ (Logographic) የተባለ የጽሑፍ ሥርዓት አዳብረዋል።"
+      },
+      {
+        id: 21,
+        topic: "Latin America: Maya",
+        q: "During which period did the ancient Maya civilization reach its peak?",
+        options: { A: "250–900 AD", B: "1000–500 BC", C: "1438–1532 AD", D: "509–27 BC" },
+        ans: "A",
+        expEn: "The Maya civilization of the western hemisphere reached its classical peak between about 250 AD and 900 AD, excelling in astronomy, mathematics, architecture, and an accurate yearly calendar.",
+        expAm: "የማያ (Maya) ሥልጣኔ ከ250 እስከ 900 ዓ.ም ባለው ጊዜ ውስጥ ከፍተኛ የዕድገት ደረጃው ላይ የደረሰ ሲሆን፣ በሥነ ፈለክ፣ በሒሳብ፣ በሥነ ሕንፃ እና ትክክለኛ የቀን መቁጠሪያ በመሥራት ይታወቃል።"
+      },
+      {
+        id: 22,
+        topic: "Latin America: Maya",
+        q: "Which material did the Maya use to construct their tall pyramids topped with small temples?",
+        options: { A: "Sun-dried mud bricks", B: "Carved granite", C: "Limestone", D: "Marble" },
+        ans: "C",
+        expEn: "Maya architects were renowned for building tall, stepped pyramids out of limestone, each crowned with a small religious temple at the summit.",
+        expAm: "የማያ ሕዝቦች በላያቸው ላይ ትናንሽ ቤተ መቅደሶች ያሏቸውን ረጃጅም ፒራሚዶች የገነቡት ከኖራ ድንጋይ (Limestone) ነበር።"
+      },
+      {
+        id: 23,
+        topic: "Latin America: Inca",
+        q: "What was the capital city of the Inca Empire in southern Peru?",
+        options: { A: "Tenochtitlan", B: "Cusco", C: "Lima", D: "Tikal" },
+        ans: "B",
+        expEn: "Cusco, located in southern Peru, served as the political and administrative capital of the vast Inca Empire, which spanned parts of modern Colombia, Ecuador, Peru, Bolivia, Chile, and Argentina.",
+        expAm: "በደቡብ ፔሩ የምትገኘው ኩስኮ (Cusco) የታላቁ የኢንካ (Inca) ግዛት ዋና ከተማ ነበረች።"
+      },
+      {
+        id: 24,
+        topic: "Latin America: Inca",
+        q: "In which year did Spanish forces begin conquering the Inca Empire?",
+        options: { A: "After 1438", B: "After 1521", C: "After 1492", D: "After 1532" },
+        ans: "D",
+        expEn: "After expanding rapidly from about 1438, the wealthy and engineering-rich Inca Empire was invaded and conquered by Spanish forces after 1532.",
+        expAm: "ከ1438 ዓ.ም ጀምሮ የተስፋፋው የኢንካ ግዛት ከ1532 ዓ.ም በኋላ በስፔን ኃይሎች ተወርሮ ተሸንፏል።"
+      },
+      {
+        id: 25,
+        topic: "Latin America: Aztecs",
+        q: "Where was the Aztec capital city of Tenochtitlan located?",
+        options: {
+          A: "On the site of present-day Mexico City",
+          B: "In the Andes Mountains of southern Peru",
+          C: "Along the Caribbean coast of Guatemala",
+          D: "In the river valleys of northern Colombia"
+        },
+        ans: "A",
+        expEn: "The center of Aztec civilization was the Valley of Mexico, and its largest city and capital, Tenochtitlan, stood on the exact site of present-day Mexico City.",
+        expAm: "የአዝቴክ (Aztec) ሥልጣኔ ማዕከል የሜክሲኮ ሸለቆ ሲሆን፣ ዋና ከተማቸው ቴኖችቲትላን (Tenochtitlan) የዛሬዋ ሜክሲኮ ሲቲ በምትገኝበት ቦታ ላይ የተቆረቆረች ነበረች።"
+      },
+      {
+        id: 26,
+        topic: "Latin America: Aztecs",
+        q: "When was the Aztec Empire destroyed by the Spaniards?",
+        options: { A: "1438 AD", B: "1517 AD", C: "1521 AD", D: "1532 AD" },
+        ans: "C",
+        expEn: "The powerful Aztec Empire, which flourished in Mexico during the 15th and early 16th centuries, was destroyed by Spanish conquerors in 1521 AD.",
+        expAm: "በ15ኛው እና በ16ኛው መቶ ክፍለ ዘመን በሜክሲኮ ኃያል የነበረው የአዝቴክ ግዛት በ1521 ዓ.ም በስፔናውያን ወረራ ፈረሰ።"
+      },
+      {
+        id: 27,
+        topic: "Ancient Greece",
+        q: "What did the ancient Greeks call their small, independent city-states?",
+        options: { A: "Hellas", B: "Polis", C: "Senate", D: "Consul" },
+        ans: "B",
+        expEn: "Ancient Greek culture developed chiefly in small independent city-states called a 'Polis' (such as Athens and Sparta), each consisting of a city or town and its surrounding villages and farmland.",
+        expAm: "የጥንት ግሪካውያን ከተማንና ዙሪያዋን ያሉ መንደሮችን ያቀፉ ትናንሽ ነፃ ከተማ-መንግሥቶቻቸውን ፖሊስ (Polis) ብለው ይጠሯቸው ነበር።"
+      },
+      {
+        id: 28,
+        topic: "Ancient Greece",
+        q: "Which ancient Greek historian is noted for writing an unbiased account of the Peloponnesian War?",
+        options: { A: "Herodotus", B: "Hippocrates", C: "Plato", D: "Thucydides" },
+        ans: "D",
+        expEn: "While Herodotus is our best source for the Persian Wars, Thucydides is celebrated for writing a critical, accurate, and remarkably unbiased account of the Peloponnesian War even though he was an Athenian.",
+        expAm: "ቱሲዲዲስ (Thucydides) የአቴንስ ዜጋ ቢሆንም እንኳ ያለ አድልዎና በትክክለኛነት የፔሎፖኔዥያን ጦርነትን ታሪክ በመጻፍ የሚታወቅ ታላቅ የግሪክ ታሪክ ጸሐፊ ነው።"
+      },
+      {
+        id: 29,
+        topic: "Ancient Greece",
+        q: "Who began the tradition of modern medicine in Europe by identifying symptoms and classifying diseases?",
+        options: { A: "Hippocrates", B: "Aristotle", C: "Socrates", D: "Cicero" },
+        ans: "A",
+        expEn: "Hippocrates laid the foundation of modern medicine in Europe by carefully observing symptoms, classifying diseases, and recommending sensible treatments such as fresh air and a healthy diet.",
+        expAm: "ሂፖክራተስ (Hippocrates) የበሽታ ምልክቶችን በመለየት፣ በሽታዎችን በመመደብ እና እንደ ንጹሕ አየርና የተመጣጠነ ምግብ ያሉ ምክንያታዊ ሕክምናዎችን በማቅረብ በአውሮፓ የዘመናዊ ሕክምናን መሠረት ጣለ።"
+      },
+      {
+        id: 30,
+        topic: "Ancient Greece",
+        q: "Which famous Athenian structure is considered the finest example of ancient Greek architecture?",
+        options: { A: "The Coliseum", B: "The Ziggurat", C: "The Parthenon", D: "The Acropolis Wall" },
+        ans: "C",
+        expEn: "The Parthenon, the magnificent temple dedicated to the goddess Athena in Athens, is widely regarded as the finest masterpiece of classical Greek architecture.",
+        expAm: "በአቴንስ የሚገኘው የአቴና ቤተ መቅደስ የሆነው ፓርቴኖን (The Parthenon) የጥንት ግሪክ ሥነ ሕንፃ ከፍተኛውና ምርጡ ምሳሌ ተደርጎ ይቆጠራል።"
+      },
+      {
+        id: 31,
+        topic: "Ancient Rome",
+        q: "Near which river did the ancient Roman civilization begin around 753 BC?",
+        options: { A: "River Euphrates", B: "River Tiber", C: "River Nile", D: "River Danube" },
+        ans: "B",
+        expEn: "Ancient Roman civilization originated in present-day Italy around 753 BC on the hills overlooking the River Tiber.",
+        expAm: "የጥንቱ የሮም ሥልጣኔ በ753 ዓ.ዓ አካባቢ በዛሬዋ ጣሊያን ውስጥ በታይበር ወንዝ (River Tiber) አቅራቢያ በሚገኙ ኮረብታዎች ላይ ተጀመረ።"
+      },
+      {
+        id: 32,
+        topic: "Ancient Rome",
+        q: "How long did the two elected Consuls who headed the Roman Republic serve in office?",
+        options: { A: "For life", B: "Four years", C: "Five years", D: "One year" },
+        ans: "D",
+        expEn: "After Roman nobles overthrew the monarchy in 509 BC and established the Republic, two elected officials called Consuls headed the government, each serving for only one year to prevent abuse of power.",
+        expAm: "በሮም ሪፐብሊክ መንግሥትን የሚመሩት ሁለቱ የተመረጡ ኮንሱሎች (Consuls) ሥልጣን ላይ የሚቆዩት ለአንድ ዓመት ብቻ ነበር።"
+      },
+      {
+        id: 33,
+        topic: "Ancient Rome",
+        q: "Which powerful body of the Roman Republic consisted of members who served for life?",
+        options: { A: "The Senate", B: "The Consuls", C: "The Polis", D: "The Assembly" },
+        ans: "A",
+        expEn: "The Senate was the most powerful governing body of the Roman Republic, and unlike the annually elected Consuls, its senators served for life.",
+        expAm: "ሴኔቱ (The Senate) የሮም ሪፐብሊክ እጅግ ኃያል የመንግሥት አካል የነበረ ሲሆን፣ አባላቱ (ሴናተሮች) ዕድሜ ልካቸውን ያገለግሉ ነበር።"
+      },
+      {
+        id: 34,
+        topic: "Ancient Rome",
+        q: "Against which rival power did Rome fight the repetitive and bloodiest Punic Wars (264–146 BC)?",
+        options: { A: "Persia", B: "Sparta", C: "Carthage", D: "Gaul" },
+        ans: "C",
+        expEn: "As Rome expanded aggressively around the Mediterranean, its bloodiest and most repetitive conflicts were the Punic Wars (264–146 BC), fought against the North African power of Carthage.",
+        expAm: "ሮም ግዛቷን በሜዲትራኒያን ዙሪያ ስታስፋፋ ከ264 እስከ 146 ዓ.ዓ ድረስ እጅግ ደም አፋሳሽ የሆኑትን ተደጋጋሚ የፑኒክ ጦርነቶች (Punic Wars) ያካሄደችው ከካርቴጅ (Carthage) ጋር ነበር።"
+      },
+      {
+        id: 35,
+        topic: "Ancient Rome",
+        q: "Which calendar introduced by Julius Caesar became the basis for the modern Gregorian calendar?",
+        options: { A: "Mayan calendar", B: "Julian calendar", C: "Lunar calendar", D: "Islamic calendar" },
+        ans: "B",
+        expEn: "One of Rome's enduring global legacies is the Julian calendar, introduced by Julius Caesar, which later served as the foundation for the modern Gregorian calendar.",
+        expAm: "በጁሊየስ ቄሳር የተዋወቀው የጁሊያን የቀን መቁጠሪያ (Julian calendar) ለዛሬው የግሪጎሪያን የቀን መቁጠሪያ መሠረት ሆኖ ያገለገለ ታላቅ የሮም ቅርስ ነው።"
+      },
+      {
+        id: 36,
+        topic: "Rise of Christianity",
+        q: "During the reign of which Roman emperor did the government begin persecuting Christians?",
+        options: { A: "Constantine", B: "Theodosius", C: "Julius Caesar", D: "Nero" },
+        ans: "D",
+        expEn: "Viewing Christians as a threat to the unity of the empire, the Roman government began systematically persecuting Christians during the reign of Emperor Nero (AD 54–68).",
+        expAm: "የሮም መንግሥት ክርስቲያኖችን ለግዛቱ አንድነት ስጋት አድርጎ በመቁጠር ስደት የጀመረው በንጉሠ ነገሥት ኔሮ (Nero) ዘመነ መንግሥት (54–68 ዓ.ም) ነበር።"
+      },
+      {
+        id: 37,
+        topic: "Rise of Christianity",
+        q: "What was the significance of the Edict of Milan issued by Emperor Constantine in 313 AD?",
+        options: {
+          A: "It ordered religious toleration and ended Christian persecution",
+          B: "It officially split the Christian Church into East and West",
+          C: "It declared Christianity the only legal religion in Rome",
+          D: "It moved the Roman capital from Rome to Bethlehem"
+        },
+        ans: "A",
+        expEn: "After converting to Christianity in 312 AD, Emperor Constantine issued the Edict of Milan in 313 AD, ordering religious toleration across the Roman Empire and granting Christians freedom from persecution.",
+        expAm: "ንጉሠ ነገሥት ቆስጠንጢኖስ በ313 ዓ.ም ያወጣው የሚላን አዋጅ (Edict of Milan) የሃይማኖት መቻቻልን በማወጅ በክርስቲያኖች ላይ ይደርስ የነበረውን ስደት እንዲያቆም አድርጓል።"
+      },
+      {
+        id: 38,
+        topic: "Rise of Christianity",
+        q: "Under which Roman emperor was Christianity adopted as the official state religion in 392 AD?",
+        options: { A: "Nero", B: "Constantine", C: "Theodosius the Great", D: "Justinian" },
+        ans: "C",
+        expEn: "While Constantine legalized and favored Christianity, it was Emperor Theodosius the Great (r. 378–395 AD) who officially adopted Christianity as the state religion of the Roman Empire in 392 AD.",
+        expAm: "ታላቁ ቴዎዶስዮስ (Theodosius the Great) በ392 ዓ.ም ክርስትናን የሮም ግዛት ብቸኛና ኦፊሴላዊ የመንግሥት ሃይማኖት አድርጎ አወጀ።"
+      },
+      {
+        id: 39,
+        topic: "Rise of Christianity",
+        q: "In which year did the Christian Church split into the Roman Catholic Church and the Eastern Orthodox Church?",
+        options: { A: "392 AD", B: "1054 AD", C: "476 AD", D: "1517 AD" },
+        ans: "B",
+        expEn: "Due to rivalry for religious authority between Rome and Constantinople as well as disagreements over church language and rituals, the Christian Church split in 1054 AD into the Roman Catholic Church and the Eastern Orthodox Church.",
+        expAm: "በሮም እና በቁስጥንጥንያ መካከል በተፈጠረው የሥልጣን ሽኩቻ እንዲሁም በቋንቋና በሥርዓተ ቤተ ክርስቲያን ልዩነቶች ምክንያት፣ በ1054 ዓ.ም ቤተ ክርስቲያን ወደ ሮማ ካቶሊክ እና ምሥራቅ ኦርቶዶክስ ተከፈለች።"
+      },
+      {
+        id: 40,
+        topic: "Rise of Christianity",
+        q: "What major religious movement began in 1517 and divided Western Christianity into Catholicism and Protestantism?",
+        options: { A: "The Crusades", B: "The Edict of Milan", C: "The Great Schism", D: "The Reformation" },
+        ans: "D",
+        expEn: "In 1517, the Reformation movement began in Western Europe, dividing Western Christianity into the Roman Catholic Church and Protestantism.",
+        expAm: "በ1517 ዓ.ም የተጀመረው የተሐድሶ እንቅስቃሴ (The Reformation) የምዕራቡን ክርስትና ወደ ሮማ ካቶሊክ ቤተ ክርስቲያን እና ፕሮቴስታንትነት ከፍሏል።"
+      }
+    ];
+
+    /* =========================================================================
+       2. UNIT 2 BONUS MATCHING ITEMS (Clickable Option Buttons)
+       Directly from Grade 9 History Textbook, Unit 2 Review Part II
+       ========================================================================= */
+    const MATCHING_ITEMS = [
+      {
+        id: 1,
+        prompt: "Made advanced iron tools and flourishing metal industry at Meroe",
+        options: ["Egyptians", "Nubia", "Sumerians", "Persians"],
+        ans: "Nubia",
+        expEn: "Meroe in Nubia (Kush) was renowned across ancient Africa for its iron industry and metalwork.",
+        expAm: "በኑቢያ የምትገኘው ሜሮዌ በጥንት አፍሪካ በብረት ማቅለጥ እና በብረታ ብረት ቴክኖሎጂ እጅግ ታዋቂ ነበረች።"
+      },
+      {
+        id: 2,
+        prompt: "Invented the wedge-shaped ideograph writing system called cuneiform",
+        options: ["Sumerians", "Greece", "China", "Romans"],
+        ans: "Sumerians",
+        expEn: "The Sumerians of southern Mesopotamia invented cuneiform around 3200 BC.",
+        expAm: "የደቡብ መስጴጦሚያ ሱመሪያውያን በ3200 ዓ.ዓ አካባቢ ኩኒፎርም የተባለውን የጽሑፍ ሥርዓት ፈጠሩ።"
+      },
+      {
+        id: 3,
+        prompt: "Built extensive roads and developed the world's first postal service",
+        options: ["Romans", "Persians", "Egyptians", "Nubia"],
+        ans: "Persians",
+        expEn: "Under the Persian Empire, new roads and the world's earliest postal network connected distant provinces.",
+        expAm: "የፋርስ ግዛት ሰፊ መንገዶችን በመገንባት የዓለማችንን የመጀመሪያ የፖስታ አገልግሎት ዘርግቷል።"
+      },
+      {
+        id: 4,
+        prompt: "Declared Christianity as the official state religion in 392 AD",
+        options: ["Greece", "Persians", "Romans", "Sumerians"],
+        ans: "Romans",
+        expEn: "Under Roman Emperor Theodosius the Great, Christianity became the official state religion in 392 AD.",
+        expAm: "በሮም ንጉሠ ነገሥት ታላቁ ቴዎዶስዮስ ዘመን በ392 ዓ.ም ክርስትና የሮም ኦፊሴላዊ የመንግሥት ሃይማኖት ሆነ።"
+      },
+      {
+        id: 5,
+        prompt: "Known as the birthplace of Western Civilization and democracy",
+        options: ["Romans", "Egyptians", "Nubia", "Greece"],
+        ans: "Greece",
+        expEn: "Ancient Greece gave the world city-states (Polis), democracy, theatre, philosophy, and the Olympic tradition.",
+        expAm: "የጥንቷ ግሪክ የምዕራባውያን ሥልጣኔ እና የዴሞክራሲ መገኛ በመባል ትታወቃለች።"
+      }
+    ];
+
+    /* =========================================================================
+       3. APPLICATION STATE
+       ========================================================================= */
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const STORAGE_KEY = "grade9_history_unit2_results_v1";
+
+    let student = { name: "", id: "" };
+    let currentIndex = 0;
+    let userAnswers = {}; // { [questionId]: "A"|"B"|"C"|"D" } (irreversible once set)
+    let skippedIds = new Set();
+    let isSubmitted = false;
+
+    // Matching modal state
+    let matchingAnswers = {};
+
+    // Narrator state
+    let autoNarrate = true;
+    let selectedBritishVoice = null;
+
+    /* =========================================================================
+       4. DEDICATED BRITISH FEMALE NARRATOR (Web Speech API)
+       ========================================================================= */
+    function loadBritishFemaleVoice() {
+      const voiceInfoEl = document.getElementById("voiceInfoText");
+      if (!("speechSynthesis" in window)) {
+        if (voiceInfoEl) voiceInfoEl.textContent = "Speech narration is not supported in this browser.";
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      // Priority list of known British English female voices across Chrome, Edge, Safari, macOS, Windows, Android
+      const preferredFemaleNames = [
+        "google uk english female",
+        "microsoft libby",
+        "microsoft sonia",
+        "microsoft hazel",
+        "serena",
+        "kate",
+        "martha",
+        "stephanie",
+        "fiona",
+        "female"
+      ];
+
+      const gbVoices = voices.filter(v =>
+        (v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en-gb")) ||
+        (v.name && v.name.toLowerCase().includes("uk")) ||
+        (v.name && v.name.toLowerCase().includes("british"))
+      );
+
+      let chosen = null;
+      for (const kw of preferredFemaleNames) {
+        chosen = gbVoices.find(v => v.name.toLowerCase().includes(kw));
+        if (chosen) break;
+      }
+      if (!chosen && gbVoices.length > 0) {
+        // Avoid explicitly male UK voices if another en-GB voice exists
+        chosen = gbVoices.find(v => !/male|daniel|george|ryan|arthur|oliver/i.test(v.name)) || gbVoices[0];
+      }
+      if (!chosen) {
+        // Fallback to any English female voice
+        chosen = voices.find(v => v.lang.toLowerCase().startsWith("en") && /female|samantha|victoria|zira|aria|jenny/i.test(v.name))
+          || voices.find(v => v.lang.toLowerCase().startsWith("en"))
+          || voices[0];
+      }
+
+      selectedBritishVoice = chosen;
+      if (voiceInfoEl && chosen) {
+        const isGB = chosen.lang.toLowerCase().replace("_", "-").startsWith("en-gb");
+        voiceInfoEl.textContent = isGB
+          ? `Active Voice: ${chosen.name} (${chosen.lang}) — British Accent Ready`
+          : `Active Voice: ${chosen.name} (${chosen.lang}) — Using closest English female voice available on this device`;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech narration is unavailable in this browser.", "amber");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (!selectedBritishVoice) loadBritishFemaleVoice();
+        if (selectedBritishVoice) {
+          utter.voice = selectedBritishVoice;
+        }
+        utter.lang = "en-GB";
+        utter.rate = 0.96;
+        utter.pitch = 1.08; // Natural warm female British cadence
+
+        const wave = document.getElementById("narratorWave");
+        const icon = document.getElementById("narratorIcon");
+
+        utter.onstart = () => {
+          if (wave && icon) {
+            wave.classList.remove("hidden");
+            wave.classList.add("inline-flex");
+            icon.classList.add("hidden");
+          }
+        };
+        utter.onend = utter.onerror = () => {
+          if (wave && icon) {
+            wave.classList.add("hidden");
+            wave.classList.remove("inline-flex");
+            icon.classList.remove("hidden");
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.error("Speech error:", err);
+      }
+    }
+
+    function stopNarration() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const wave = document.getElementById("narratorWave");
+      const icon = document.getElementById("narratorIcon");
+      if (wave && icon) {
+        wave.classList.add("hidden");
+        wave.classList.remove("inline-flex");
+        icon.classList.remove("hidden");
+      }
+    }
+
+    function toggleAutoNarrate() {
+      autoNarrate = !autoNarrate;
+      const btn = document.getElementById("headerNarratorToggle");
+      const lbl = document.getElementById("headerNarratorLabel");
+      if (autoNarrate) {
+        lbl.textContent = "UK Narrator: ON";
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100";
+        showToast("British Female Narrator enabled.", "indigo");
+      } else {
+        stopNarration();
+        lbl.textContent = "UK Narrator: OFF";
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200";
+        showToast("Auto-narration muted.", "slate");
+      }
+    }
+
+    function testBritishVoice() {
+      speakText("Hello! I am your British narrator for Grade 9 History, Unit 2: Ancient World Civilizations. Best of luck with your assessment!");
+    }
+
+    function narrateCurrentQuestion() {
+      const q = QUIZ_QUESTIONS[currentIndex];
+      if (!q) return;
+      const speech = `Question ${q.id}. ${q.q} Option A: ${q.options.A}. Option B: ${q.options.B}. Option C: ${q.options.C}. Option D: ${q.options.D}.`;
+      speakText(speech);
+    }
+
+    function narrateCurrentExplanation() {
+      const q = QUIZ_QUESTIONS[currentIndex];
+      if (!q) return;
+      const speech = `The correct answer is ${q.ans}, ${q.options[q.ans]}. ${q.expEn}`;
+      speakText(speech);
+    }
+
+    /* =========================================================================
+       5. QUIZ LIFECYCLE & NAVIGATION
+       ========================================================================= */
+    function handleStartQuiz(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("studentName").value.trim();
+      const idVal = document.getElementById("studentId").value.trim();
+
+      if (!nameVal || !idVal) {
+        showToast("Please enter both your Full Name and ID Number.", "rose");
+        return;
+      }
+
+      student = { name: nameVal, id: idVal };
+      currentIndex = 0;
+      userAnswers = {};
+      skippedIds = new Set();
+      isSubmitted = false;
+
+      // Update UI ribbon
+      document.getElementById("displayStudentName").textContent = student.name;
+      document.getElementById("displayStudentId").textContent = student.id;
+      const initials = student.name.split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2) || "ST";
+      document.getElementById("studentAvatar").textContent = initials;
+
+      document.getElementById("welcomeView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+
+      renderQuestion();
+      showToast(`Welcome, ${student.name}! Assessment started.`, "indigo");
+    }
+
+    function renderQuestion() {
+      const item = QUIZ_QUESTIONS[currentIndex];
+      const selected = userAnswers[item.id] || null;
+      const isLocked = selected !== null;
+
+      // Update badges & progress
+      document.getElementById("questionNumberBadge").textContent = `Question ${item.id} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("questionTopicBadge").textContent = item.topic;
+      document.getElementById("questionText").textContent = `${item.id}. ${item.q}`;
+
+      const pct = ((currentIndex + 1) / QUIZ_QUESTIONS.length) * 100;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      // Update live counters
+      let correctCnt = 0;
+      let wrongCnt = 0;
+      for (const q of QUIZ_QUESTIONS) {
+        if (userAnswers[q.id]) {
+          if (userAnswers[q.id] === q.ans) correctCnt++;
+          else wrongCnt++;
+        }
+      }
+      document.getElementById("liveCorrect").textContent = correctCnt;
+      document.getElementById("liveWrong").textContent = wrongCnt;
+      document.getElementById("liveAnswered").textContent = Object.keys(userAnswers).length;
+
+      // Locked feedback banner
+      const lockedBanner = document.getElementById("lockedBanner");
+      if (isLocked) {
+        lockedBanner.classList.remove("hidden");
+        lockedBanner.classList.add("flex");
+        if (selected === item.ans) {
+          lockedBanner.className = "flex items-center gap-2 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800";
+          lockedBanner.innerHTML = `<span>&#10004;</span><span>Correct! Answer locked (irreversible).</span>`;
+        } else {
+          lockedBanner.className = "flex items-center gap-2 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800";
+          lockedBanner.innerHTML = `<span>&#10008;</span><span>Incorrect — You chose ${selected}. The correct answer is ${item.ans} (${item.options[item.ans]}). Answer locked.</span>`;
+        }
+      } else {
+        lockedBanner.classList.add("hidden");
+        lockedBanner.classList.remove("flex");
+      }
+
+      // Render 4 options
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isLocked;
+
+        let styleClasses = "w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ";
+        let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition-all ";
+
+        if (!isLocked) {
+          styleClasses += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer active:scale-[0.995]";
+          badgeClasses += "bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white";
+        } else {
+          btn.classList.add("cursor-not-allowed");
+          if (letter === item.ans) {
+            styleClasses += "border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm";
+            badgeClasses += "bg-emerald-600 text-white";
+          } else if (letter === selected && selected !== item.ans) {
+            styleClasses += "border-rose-500 bg-rose-50 text-rose-950";
+            badgeClasses += "bg-rose-600 text-white";
+          } else {
+            styleClasses += "border-slate-200/70 bg-slate-50/70 text-slate-400 opacity-70";
+            badgeClasses += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = styleClasses;
+        btn.onclick = () => selectAnswer(item.id, letter);
+
+        let statusTag = "";
+        if (isLocked && letter === item.ans) {
+          statusTag = `<span class="ml-auto text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">Correct Answer</span>`;
+        } else if (isLocked && letter === selected && selected !== item.ans) {
+          statusTag = `<span class="ml-auto text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg shrink-0">Your Choice</span>`;
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${item.options[letter]}</span>
+          ${statusTag}
+        `;
+        optContainer.appendChild(btn);
+      });
+
+      // Explanation box (shown immediately once answered)
+      const expBox = document.getElementById("explanationBox");
+      if (isLocked) {
+        document.getElementById("explanationEn").textContent = item.expEn;
+        document.getElementById("explanationAm").textContent = item.expAm;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      // Navigation buttons
+      document.getElementById("backBtn").disabled = currentIndex === 0;
+      const skipNextBtn = document.getElementById("skipNextBtn");
+      const skipNextLabel = document.getElementById("skipNextLabel");
+
+      if (currentIndex === QUIZ_QUESTIONS.length - 1) {
+        skipNextBtn.classList.add("hidden");
+      } else {
+        skipNextBtn.classList.remove("hidden");
+        skipNextLabel.textContent = isLocked ? "Next Question" : "Jump Next / Skip";
+      }
+
+      renderNavigatorGrid();
+
+      // Auto-narrate when moving to an unanswered question
+      if (autoNarrate && !isLocked) {
+        narrateCurrentQuestion();
+      } else {
+        stopNarration();
+      }
+    }
+
+    function selectAnswer(questionId, letter) {
+      // Irreversible lock check
+      if (userAnswers[questionId]) return;
+
+      userAnswers[questionId] = letter;
+      skippedIds.delete(questionId);
+      renderQuestion();
+
+      const item = QUIZ_QUESTIONS.find(q => q.id === questionId);
+      if (autoNarrate && item) {
+        const feedbackSpeech = letter === item.ans
+          ? `Correct! ${item.expEn}`
+          : `Incorrect. The correct answer is ${item.ans}, ${item.options[item.ans]}. ${item.expEn}`;
+        speakText(feedbackSpeech);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextOrSkipQuestion() {
+      const currentItem = QUIZ_QUESTIONS[currentIndex];
+      if (!userAnswers[currentItem.id]) {
+        skippedIds.add(currentItem.id);
+      }
+      if (currentIndex < QUIZ_QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      const currentItem = QUIZ_QUESTIONS[currentIndex];
+      if (!userAnswers[currentItem.id]) {
+        skippedIds.add(currentItem.id);
+      }
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function toggleNavigator() {
+      document.getElementById("questionNavigator").classList.toggle("hidden");
+    }
+
+    function renderNavigatorGrid() {
+      const grid = document.getElementById("navigatorGrid");
+      grid.innerHTML = "";
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.onclick = () => jumpToQuestion(idx);
+
+        let cls = "h-9 rounded-xl text-xs font-bold border transition-all ";
+        if (idx === currentIndex) {
+          cls += "ring-2 ring-indigo-600 ring-offset-1 ";
+        }
+
+        if (userAnswers[q.id]) {
+          if (userAnswers[q.id] === q.ans) {
+            cls += "bg-emerald-500 text-white border-emerald-600";
+          } else {
+            cls += "bg-rose-500 text-white border-rose-600";
+          }
+        } else if (skippedIds.has(q.id)) {
+          cls += "bg-amber-100 text-amber-800 border-amber-300";
+        } else {
+          cls += "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+        }
+
+        btn.className = cls;
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       6. AUTO-GRADING, SUBMISSION & EMAIL REPORT
+       ========================================================================= */
+    function requestSubmitQuiz() {
+      stopNarration();
+      const total = QUIZ_QUESTIONS.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      const msgEl = document.getElementById("confirmModalMessage");
+      if (unanswered > 0) {
+        msgEl.textContent = `You have answered ${answered} out of ${total} questions (${unanswered} unanswered). Unanswered questions will be marked as 0. Do you want to submit now?`;
+      } else {
+        msgEl.textContent = `You have answered all ${total} questions! Ready to view your official auto-graded report and send your score?`;
+      }
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    function calculateLetterGrade(pct) {
+      if (pct >= 90) return "A+ (Excellent)";
+      if (pct >= 80) return "A (Very Good)";
+      if (pct >= 70) return "B (Good)";
+      if (pct >= 60) return "C (Satisfactory)";
+      if (pct >= 50) return "D (Pass)";
+      return "F (Needs Review)";
+    }
+
+    function finalizeQuizSubmission() {
+      closeConfirmModal();
+      isSubmitted = true;
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const topicStats = {};
+
+      QUIZ_QUESTIONS.forEach(q => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+
+        const chosen = userAnswers[q.id];
+        if (!chosen) {
+          skipped++;
+        } else if (chosen === q.ans) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = QUIZ_QUESTIONS.length;
+      const percent = Math.round((correct / total) * 100);
+      const grade = calculateLetterGrade(percent);
+      const timestamp = new Date().toLocaleString();
+
+      // Save to Teacher Dashboard (localStorage)
+      saveResultToDashboard({
+        name: student.name,
+        id: student.id,
+        correct,
+        wrong,
+        skipped,
+        total,
+        percent,
+        grade,
+        timestamp
+      });
+
+      // Populate Results View
+      document.getElementById("resultGreeting").textContent =
+        percent >= 80 ? `Outstanding Work, ${student.name}!`
+        : percent >= 50 ? `Well Done, ${student.name}!`
+        : `Assessment Completed, ${student.name}`;
+      document.getElementById("resultStudentMeta").textContent =
+        `Student: ${student.name}  •  ID: ${student.id}  •  Submitted: ${timestamp}`;
+      document.getElementById("finalPercent").textContent = `${percent}%`;
+      document.getElementById("finalScoreText").textContent = `${correct} / ${total}`;
+      document.getElementById("finalGrade").textContent = grade;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resSkipped").textContent = skipped;
+
+      // Render Topic Breakdown
+      const topicContainer = document.getElementById("topicBreakdown");
+      topicContainer.innerHTML = "";
+      Object.entries(topicStats).forEach(([topic, st]) => {
+        const tPct = Math.round((st.correct / st.total) * 100);
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+            <span>${topic}</span>
+            <span class="${tPct >= 70 ? 'text-emerald-700' : tPct >= 50 ? 'text-amber-700' : 'text-rose-700'}">${st.correct}/${st.total} (${tPct}%)</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div class="h-2 rounded-full ${tPct >= 70 ? 'bg-emerald-500' : tPct >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${tPct}%"></div>
+          </div>
+        `;
+        topicContainer.appendChild(card);
+      });
+
+      // Render Full Bilingual Review List
+      const reviewList = document.getElementById("fullReviewList");
+      reviewList.innerHTML = "";
+      QUIZ_QUESTIONS.forEach(q => {
+        const chosen = userAnswers[q.id];
+        const isRight = chosen === q.ans;
+        const badgeHtml = !chosen
+          ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Skipped</span>`
+          : isRight
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Correct (${chosen})</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Wrong (Chose ${chosen})</span>`;
+
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5";
+        itemDiv.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-indigo-700">Q${q.id} • ${q.topic}</span>
+            ${badgeHtml}
+          </div>
+          <p class="text-sm font-bold text-slate-900">${q.q}</p>
+          <p class="text-xs font-semibold text-emerald-700">Correct Answer: ${q.ans}. ${q.options[q.ans]}</p>
+          <div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 space-y-1.5 border border-slate-100">
+            <p><strong class="text-indigo-700">EN:</strong> ${q.expEn}</p>
+            <p class="font-ethiopic text-slate-800"><strong class="text-emerald-700">አማ:</strong> ${q.expAm}</p>
+          </div>
+        `;
+        reviewList.appendChild(itemDiv);
+      });
+
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (autoNarrate) {
+        speakText(`Assessment submitted! ${student.name}, you scored ${correct} out of ${total}, which is ${percent} percent. You may now email your official score to your teacher.`);
+      }
+    }
+
+    function buildPlainTextScoreReport() {
+      let correct = 0, wrong = 0, skipped = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        const c = userAnswers[q.id];
+        if (!c) skipped++;
+        else if (c === q.ans) correct++;
+        else wrong++;
+      });
+      const total = QUIZ_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+      const grade = calculateLetterGrade(pct);
+
+      const summaryLines = [
+        "GRADE 9 HISTORY — UNIT 2 ASSESSMENT SCORE REPORT",
+        "================================================",
+        `Student Full Name : ${student.name}`,
+        `Student ID Number : ${student.id}`,
+        `Date & Time       : ${new Date().toLocaleString()}`,
+        `Final Score       : ${correct} / ${total} (${pct}%)`,
+        `Grade             : ${grade}`,
+        `Breakdown         : Correct = ${correct}, Incorrect = ${wrong}, Skipped = ${skipped}`,
+        "",
+        "Item Responses (Selected/Key):"
+      ];
+
+      const pairs = QUIZ_QUESTIONS.map(q => `Q${q.id}:${userAnswers[q.id] || "-"}/${q.ans}`);
+      for (let i = 0; i < pairs.length; i += 8) {
+        summaryLines.push(pairs.slice(i, i + 8).join("  "));
+      }
+      return summaryLines.join("\n");
+    }
+
+    function sendScoreByEmail() {
+      const report = buildPlainTextScoreReport();
+      const subject = `Grade 9 History Unit 2 Score — ${student.name} (${student.id})`;
+      const mailtoUrl = `mailto:${TEACHER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(report)}`;
+      window.location.href = mailtoUrl;
+      showToast(`Opening email draft to ${TEACHER_EMAIL}...`, "emerald");
+    }
+
+    function copyScoreReport() {
+      const report = buildPlainTextScoreReport();
+      const ta = document.createElement("textarea");
+      ta.value = report;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Score report copied! Paste it into your email to mesayferedegn2@gmail.com.", "emerald");
+      } catch (err) {
+        showToast("Could not copy automatically. Please use the Email Score button.", "rose");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetToWelcome() {
+      stopNarration();
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("welcomeView").classList.remove("hidden");
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentId").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE MATCHING CHALLENGE (Clickable Buttons + Irreversible)
+       ========================================================================= */
+    function openMatchingModal() {
+      stopNarration();
+      renderMatchingItems();
+      document.getElementById("matchingModal").classList.remove("hidden");
+    }
+
+    function closeMatchingModal() {
+      document.getElementById("matchingModal").classList.add("hidden");
+    }
+
+    function resetMatchingChallenge() {
+      matchingAnswers = {};
+      renderMatchingItems();
+      showToast("Matching challenge reset.", "indigo");
+    }
+
+    function renderMatchingItems() {
+      const container = document.getElementById("matchingBody");
+      container.innerHTML = "";
+      let score = 0;
+
+      MATCHING_ITEMS.forEach(item => {
+        const chosen = matchingAnswers[item.id] || null;
+        const locked = chosen !== null;
+        if (chosen === item.ans) score++;
+
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3";
+
+        const buttonsHtml = item.options.map(opt => {
+          let bCls = "px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all ";
+          if (!locked) {
+            bCls += "bg-white border-slate-200 text-slate-700 hover:border-amber-400 hover:bg-amber-50 cursor-pointer";
+          } else if (opt === item.ans) {
+            bCls += "bg-emerald-500 border-emerald-600 text-white cursor-not-allowed";
+          } else if (opt === chosen && chosen !== item.ans) {
+            bCls += "bg-rose-500 border-rose-600 text-white cursor-not-allowed";
+          } else {
+            bCls += "bg-slate-100 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed";
+          }
+          return `<button type="button" ${locked ? "disabled" : ""} onclick="selectMatchingOption(${item.id}, '${opt}')" class="${bCls}">${opt}</button>`;
+        }).join("");
+
+        const feedbackHtml = locked ? `
+          <div class="rounded-xl p-3 text-xs space-y-1 ${chosen === item.ans ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+            <p class="font-bold">${chosen === item.ans ? "&#10004; Correct Match!" : `&#10008; Incorrect — Correct match: ${item.ans}`}</p>
+            <p><strong>EN:</strong> ${item.expEn}</p>
+            <p class="font-ethiopic"><strong>አማ:</strong> ${item.expAm}</p>
+          </div>
+        ` : "";
+
+        card.innerHTML = `
+          <p class="text-sm font-bold text-slate-900">${item.id}. ${item.prompt}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${buttonsHtml}</div>
+          ${feedbackHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById("matchingScoreBadge").textContent = `${score} / ${MATCHING_ITEMS.length}`;
+    }
+
+    function selectMatchingOption(id, optionVal) {
+      if (matchingAnswers[id]) return; // Irreversible
+      matchingAnswers[id] = optionVal;
+      renderMatchingItems();
+    }
+
+    /* =========================================================================
+       8. TEACHER RESULTS DASHBOARD (LocalStorage + CSV Export)
+       ========================================================================= */
+    function getStoredResults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResultToDashboard(record) {
+      const list = getStoredResults();
+      list.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    }
+
+    function openTeacherDashboard() {
+      stopNarration();
+      renderTeacherTable();
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function renderTeacherTable() {
+      const allRecords = getStoredResults();
+      const query = (document.getElementById("teacherSearch").value || "").toLowerCase().trim();
+      const filtered = allRecords.filter(r =>
+        r.name.toLowerCase().includes(query) || r.id.toLowerCase().includes(query)
+      );
+
+      // Summary metrics
+      document.getElementById("tdTotalStudents").textContent = allRecords.length;
+      if (allRecords.length > 0) {
+        const avg = Math.round(allRecords.reduce((acc, r) => acc + r.percent, 0) / allRecords.length);
+        const max = Math.max(...allRecords.map(r => r.percent));
+        const passCnt = allRecords.filter(r => r.percent >= 50).length;
+        const passRate = Math.round((passCnt / allRecords.length) * 100);
+        document.getElementById("tdAvgScore").textContent = `${avg}%`;
+        document.getElementById("tdHighest").textContent = `${max}%`;
+        document.getElementById("tdPassRate").textContent = `${passRate}%`;
+      } else {
+        document.getElementById("tdAvgScore").textContent = "0%";
+        document.getElementById("tdHighest").textContent = "0%";
+        document.getElementById("tdPassRate").textContent = "0%";
+      }
+
+      const tbody = document.getElementById("teacherTableBody");
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-400 text-sm">
+              No student submissions recorded yet. Complete and submit the quiz to see results here.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition-colors";
+        const pctColor = r.percent >= 80 ? "text-emerald-700 bg-emerald-50" : r.percent >= 50 ? "text-amber-700 bg-amber-50" : "text-rose-700 bg-rose-50";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-700">${escapeHtml(r.id)}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${r.correct} / ${r.total}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg font-extrabold text-xs ${pctColor}">${r.percent}%</span></td>
+          <td class="py-3 px-4 text-xs font-semibold text-slate-700">${escapeHtml(r.grade)}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(r.timestamp)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportResultsCSV() {
+      const records = getStoredResults();
+      if (records.length === 0) {
+        showToast("No results to export yet.", "amber");
+        return;
+      }
+      const headers = ["Student Name", "ID Number", "Correct", "Wrong", "Skipped", "Total", "Percent", "Grade", "Timestamp"];
+      const rows = records.map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.id.replace(/"/g, '""')}"`,
+        r.correct, r.wrong, r.skipped, r.total, `${r.percent}%`,
+        `"${r.grade}"`, `"${r.timestamp}"`
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Grade9_History_Unit2_Results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV results exported successfully.", "emerald");
+    }
+
+    function clearTeacherRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTeacherTable();
+      showToast("All stored teacher dashboard records cleared.", "slate");
+    }
+
+    /* =========================================================================
+       9. UTILITIES (Toast & HTML Escaping)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message, tone = "indigo") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const toneMap = {
+        indigo: "bg-indigo-700 text-white",
+        emerald: "bg-emerald-700 text-white",
+        rose: "bg-rose-700 text-white",
+        amber: "bg-amber-600 text-white",
+        slate: "bg-slate-800 text-white"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold max-w-sm fade-in ${toneMap[tone] || toneMap.indigo}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
